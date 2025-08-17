@@ -1,0 +1,8 @@
+.grid {
+    margin-top: 12px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .tags { margin-top: 8px; }
+  

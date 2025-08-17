@@ -1,0 +1,19 @@
+<mat-card>
+    <h2>Captura rápida</h2>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Escribe aquí...</mat-label>
+      <textarea matInput [(ngModel)]="text" rows="5"></textarea>
+    </mat-form-field>
+  
+    <app-tag-selector
+      [tags]="tags"
+      [(selected)]="selectedTagIds"
+      placeholder="Tags opcionales">
+    </app-tag-selector>
+  
+    <div class="actions">
+      <button mat-raised-button color="primary" (click)="addAsNote()" [disabled]="!text.trim()">Añadir como Nota</button>
+      <button mat-raised-button color="accent" (click)="addAsTask()" [disabled]="!text.trim()">Añadir como Tarea</button>
+    </div>
+  </mat-card>
+  

@@ -1,0 +1,12 @@
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .list { margin-top: 12px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+  .task.done .content { text-decoration: line-through; opacity: 0.7; }
+  .row { display: flex; gap: 12px; align-items: center; }
+  .content { flex: 1; }
+  .tags { margin-top: 8px; }
+  

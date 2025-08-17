@@ -1,0 +1,21 @@
+<h2>Notas</h2>
+
+<app-tag-selector
+  [tags]="tags"
+  [(selected)]="selectedTagIds"
+  (selectedChange)="load()"
+  placeholder="Filtrar por tags">
+</app-tag-selector>
+
+<div class="grid">
+  <mat-card *ngFor="let n of notes">
+    <p>{{ n.content }}</p>
+    <div class="tags" *ngIf="n.tagIds?.length">
+      <mat-chip-set>
+        <mat-chip *ngFor="let id of n.tagIds">
+          {{ getTagName(id) }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </mat-card>
+</div>

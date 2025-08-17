@@ -1,0 +1,32 @@
+<h2>Tareas</h2>
+
+<div class="filters">
+  <app-tag-selector
+    [tags]="tags"
+    [(selected)]="selectedTagIds"
+    (selectedChange)="load()"
+    placeholder="Filtrar por tags">
+  </app-tag-selector>
+
+  <mat-slide-toggle [(ngModel)]="showDone" (change)="load()">
+    Mostrar completadas
+  </mat-slide-toggle>
+</div>
+
+<div class="list">
+  <mat-card *ngFor="let t of tasks" class="task" [class.done]="t.done">
+    <div class="row">
+      <button mat-stroked-button color="primary" (click)="toggleDone(t)">
+        {{ t.done ? 'Desmarcar' : 'Completar' }}
+      </button>
+      <div class="content">{{ t.content }}</div>
+    </div>
+    <div class="tags" *ngIf="t.tagIds?.length">
+      <mat-chip-set>
+        <mat-chip *ngFor="let id of t.tagIds">
+          {{ getTagName(id) }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </mat-card>
+</div>

@@ -1,0 +1,17 @@
+<h2>Gestión de tags</h2>
+
+<div class="add">
+  <mat-form-field appearance="fill" class="full">
+    <mat-label>Nuevo tag</mat-label>
+    <input matInput [(ngModel)]="newTag" (keyup.enter)="addTag()">
+  </mat-form-field>
+  <button mat-raised-button color="primary" (click)="addTag()" [disabled]="!newTag.trim()">Añadir</button>
+</div>
+
+<mat-nav-list>
+  <a mat-list-item *ngFor="let t of tags">
+    <span>{{ t.name }}</span>
+    <span class="spacer"></span>
+    <button mat-stroked-button color="warn" (click)="deleteTag(t)">Eliminar</button>
+  </a>
+</mat-nav-list>

@@ -1,0 +1,17 @@
+<mat-form-field appearance="fill" class="full">
+    <mat-label>{{ placeholder }}</mat-label>
+    <mat-select multiple [(ngModel)]="selected" (ngModelChange)="selectedChange.emit($event)">
+      <mat-option *ngFor="let t of tags" [value]="t.id">
+        {{ t.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  
+  <div class="chips" *ngIf="selected?.length">
+    <mat-chip-set>
+      <mat-chip *ngFor="let id of selected">
+        {{ getTagName(id) }}
+      </mat-chip>
+    </mat-chip-set>
+  </div>
+  
